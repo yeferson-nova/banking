@@ -1,3 +1,28 @@
+server:
+  port: ${SERVER_PORT:5001}
+
 spring:
-  application:
-    name: account.query
+  jpa:
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+    show-sql: true
+    hibernate:
+      dll-auto: update
+  datasource:
+    url: ${JDBC_URL:jdbc:mysql://localhost:3306/bankingaccount?createDatabaseIfNotExist=true}
+    username: ${JDBC_USERNAME:yna}
+    password: ${JDBC_PASSWORD:yna23*}
+
+  kafka:
+    listener:
+      ack-mode: ${KAFKA_ACK_MODE:MANUAL_IMMEDIATE}
+    consumer:
+      bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+      group-id: ${GROUP_ID:bankingConsumer}
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring:
+          json:
+            trusted:
+              packages: '*'
